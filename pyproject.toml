@@ -28,6 +28,10 @@ dependencies = [
     "mujoco>=3.1.0",
 ]
 
+[project.urls]
+Homepage = "https://axiumspatial.com"
+Repository = "https://github.com/AAxium/simheal"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0.0",
