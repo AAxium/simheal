@@ -111,7 +111,19 @@ pytest -v
 
 ## Evaluating Frontier Reasoning Models
 
-See [`examples/openai_agent_loop.py`](examples/openai_agent_loop.py) for connecting an LLM agent policy directly to `run_self_healing_loop`:
+### xAI Grok (`grok-4.7` & Multimodal Vision)
+
+See [`examples/grok_agent_loop.py`](examples/grok_agent_loop.py) for connecting `run_self_healing_loop` directly to the xAI Grok API (`https://api.x.ai/v1`), with optional headless Blender orthographic PNG feedback:
+
+```bash
+export XAI_API_KEY="xai-..."
+python examples/grok_agent_loop.py --model grok-4.7 --task articulated_cabinet --max-iters 6
+python examples/grok_agent_loop.py --model grok-4.7 --all-tasks --max-iters 6
+```
+
+### OpenAI
+
+See [`examples/openai_agent_loop.py`](examples/openai_agent_loop.py) for evaluating OpenAI reasoning models:
 
 ```bash
 export OPENAI_API_KEY="sk-..."
