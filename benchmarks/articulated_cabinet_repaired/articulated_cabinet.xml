@@ -1,0 +1,31 @@
+<mujoco model="articulated_cabinet">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="true" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" />
+  <default>
+    <geom friction="0.7 0.005 0.0001" solref="0.015 1.0" solimp="0.9 0.95 0.001" />
+  </default>
+  <worldbody>
+    <light name="key_light" pos="1.5 -1.5 3.2" dir="-0.4 0.4 -0.82" directional="true" />
+    <geom name="__floor__" type="plane" pos="0 0 0" size="5 5 0.05" rgba="0.86 0.88 0.90 1.0" contype="1" conaffinity="1" />
+    <body name="cabinet_frame" pos="0 0 0" quat="1 0 0 0">
+      <geom name="back_panel" pos="0 0.24 0.4" quat="1 0 0 0" density="600" rgba="0.72 0.68 0.62 1" contype="1" conaffinity="1" type="box" size="0.3 0.02 0.4" />
+      <geom name="left_panel" pos="-0.28 0 0.4" quat="1 0 0 0" density="600" rgba="0.72 0.68 0.62 1" contype="1" conaffinity="1" type="box" size="0.02 0.22 0.4" />
+      <geom name="right_panel" pos="0.28 0 0.4" quat="1 0 0 0" density="600" rgba="0.72 0.68 0.62 1" contype="1" conaffinity="1" type="box" size="0.02 0.22 0.4" />
+      <geom name="bottom_panel" pos="0 0 0.02" quat="1 0 0 0" density="600" rgba="0.72 0.68 0.62 1" contype="1" conaffinity="1" type="box" size="0.26 0.22 0.02" />
+      <geom name="mid_shelf" pos="0 0 0.54" quat="1 0 0 0" density="600" rgba="0.72 0.68 0.62 1" contype="1" conaffinity="1" type="box" size="0.26 0.22 0.015" />
+      <geom name="top_panel" pos="0 0 0.82" quat="1 0 0 0" density="600" rgba="0.72 0.68 0.62 1" contype="1" conaffinity="1" type="box" size="0.31 0.27 0.02" />
+      <body name="cabinet_door" pos="0 -0.24 0.28" quat="1 0 0 0">
+        <joint name="door_hinge" type="hinge" pos="-0.255 -0.015 0" axis="0 0 1" damping="3.5" armature="0.01" limited="true" range="-1.65806 0" />
+        <geom name="door_panel" pos="0 0 0" quat="1 0 0 0" density="600" rgba="0.55 0.64 0.75 1" contype="1" conaffinity="1" type="box" size="0.255 0.015 0.235" />
+      </body>
+      <body name="upper_drawer" pos="0 0 0.675" quat="1 0 0 0">
+        <joint name="drawer_slide" type="slide" pos="0 0 0" axis="0 -1 0" damping="3.5" armature="0.01" limited="true" range="0 0.3" />
+        <geom name="drawer_box" pos="0 0 0" quat="1 0 0 0" density="600" rgba="0.78 0.66 0.5 1" contype="1" conaffinity="1" type="box" size="0.24 0.195 0.095" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="act_door_hinge" joint="door_hinge" kp="140" ctrlrange="-1.65806 0" />
+    <position name="act_drawer_slide" joint="drawer_slide" kp="140" ctrlrange="0 0.3" />
+  </actuator>
+</mujoco>

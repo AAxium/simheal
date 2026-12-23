@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simheal"
+version = "0.1.0"
+description = "Deterministic Headless Blender-to-MuJoCo Verification & Self-Healing Harness for Parametric 3D Scenes"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+    { name = "Axium Spatial Systems" }
+]
+keywords = [
+    "mujoco",
+    "blender",
+    "3d-scene-generation",
+    "physics-simulation",
+    "embodied-ai",
+    "verification-harness",
+    "mjcf"
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "trimesh>=4.0.0",
+    "mujoco>=3.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+simheal = "simheal.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

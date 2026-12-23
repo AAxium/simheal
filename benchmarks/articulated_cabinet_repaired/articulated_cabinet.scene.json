@@ -1,0 +1,320 @@
+{
+  "name": "articulated_cabinet",
+  "description": "Base cabinet with lower hinged door and upper sliding drawer.",
+  "timestep": 0.002,
+  "floor_z": 0.0,
+  "bodies": [
+    {
+      "name": "cabinet_frame",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "semantic_tag": "static_fixture",
+      "joint": null,
+      "geoms": [
+        {
+          "name": "back_panel",
+          "kind": "box",
+          "params": [
+            0.3,
+            0.02,
+            0.4
+          ],
+          "pos": [
+            0.0,
+            0.24,
+            0.4
+          ],
+          "euler_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "density": 600.0,
+          "rgba": [
+            0.72,
+            0.68,
+            0.62,
+            1.0
+          ],
+          "collision": true
+        },
+        {
+          "name": "left_panel",
+          "kind": "box",
+          "params": [
+            0.02,
+            0.22,
+            0.4
+          ],
+          "pos": [
+            -0.28,
+            0.0,
+            0.4
+          ],
+          "euler_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "density": 600.0,
+          "rgba": [
+            0.72,
+            0.68,
+            0.62,
+            1.0
+          ],
+          "collision": true
+        },
+        {
+          "name": "right_panel",
+          "kind": "box",
+          "params": [
+            0.02,
+            0.22,
+            0.4
+          ],
+          "pos": [
+            0.28,
+            0.0,
+            0.4
+          ],
+          "euler_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "density": 600.0,
+          "rgba": [
+            0.72,
+            0.68,
+            0.62,
+            1.0
+          ],
+          "collision": true
+        },
+        {
+          "name": "bottom_panel",
+          "kind": "box",
+          "params": [
+            0.26,
+            0.22,
+            0.02
+          ],
+          "pos": [
+            0.0,
+            0.0,
+            0.02
+          ],
+          "euler_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "density": 600.0,
+          "rgba": [
+            0.72,
+            0.68,
+            0.62,
+            1.0
+          ],
+          "collision": true
+        },
+        {
+          "name": "mid_shelf",
+          "kind": "box",
+          "params": [
+            0.26,
+            0.22,
+            0.015
+          ],
+          "pos": [
+            0.0,
+            0.0,
+            0.54
+          ],
+          "euler_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "density": 600.0,
+          "rgba": [
+            0.72,
+            0.68,
+            0.62,
+            1.0
+          ],
+          "collision": true
+        },
+        {
+          "name": "top_panel",
+          "kind": "box",
+          "params": [
+            0.31,
+            0.27,
+            0.02
+          ],
+          "pos": [
+            0.0,
+            0.0,
+            0.82
+          ],
+          "euler_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "density": 600.0,
+          "rgba": [
+            0.72,
+            0.68,
+            0.62,
+            1.0
+          ],
+          "collision": true
+        }
+      ],
+      "children": [
+        {
+          "name": "cabinet_door",
+          "pos": [
+            0.0,
+            -0.24,
+            0.28
+          ],
+          "euler_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "semantic_tag": "articulated_part",
+          "joint": {
+            "name": "door_hinge",
+            "kind": "hinge",
+            "pos": [
+              -0.255,
+              -0.015,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "damping": 3.5,
+            "actuator_kp": 140.0,
+            "is_access_gate": false,
+            "range_limits": [
+              -95.0,
+              0.0
+            ]
+          },
+          "geoms": [
+            {
+              "name": "door_panel",
+              "kind": "box",
+              "params": [
+                0.255,
+                0.015,
+                0.235
+              ],
+              "pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "euler_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "density": 600.0,
+              "rgba": [
+                0.55,
+                0.64,
+                0.75,
+                1.0
+              ],
+              "collision": true
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "upper_drawer",
+          "pos": [
+            0.0,
+            0.0,
+            0.675
+          ],
+          "euler_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "semantic_tag": "articulated_part",
+          "joint": {
+            "name": "drawer_slide",
+            "kind": "slide",
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "damping": 3.5,
+            "actuator_kp": 140.0,
+            "is_access_gate": false,
+            "range_limits": [
+              0.0,
+              0.3
+            ]
+          },
+          "geoms": [
+            {
+              "name": "drawer_box",
+              "kind": "box",
+              "params": [
+                0.24,
+                0.195,
+                0.095
+              ],
+              "pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "euler_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "density": 600.0,
+              "rgba": [
+                0.78,
+                0.66,
+                0.5,
+                1.0
+              ],
+              "collision": true
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "traversability": null
+}
